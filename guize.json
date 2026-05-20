@@ -59,14 +59,6 @@
       },
       {
         "type": "https",
-        "tag": "DNS-YOUTUBE",
-        "server": "cloudflare-dns.com",
-        "server_port": 443,
-        "domain_resolver": "DNS-RESOLVER",
-        "detour": "📹 YouTube"
-      },
-      {
-        "type": "https",
         "tag": "DNS-GOOGLE",
         "server": "cloudflare-dns.com",
         "server_port": 443,
@@ -115,11 +107,6 @@
         "action": "route",
         "strategy": "ipv4_only",
         "server": "DNS-PROXY"
-      },
-      {
-        "rule_set": "geosite-youtube",
-        "strategy": "ipv4_only",
-        "server": "DNS-YOUTUBE"
       },
       {
         "domain_keyword": [
@@ -323,13 +310,6 @@
         "download_detour": "Direct"
       },
       {
-        "tag": "geosite-youtube",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/youtube.srs",
-        "download_detour": "Direct"
-      },
-      {
         "tag": "TikTok-Site",
         "type": "remote",
         "format": "binary",
@@ -408,13 +388,6 @@
         ],
         "action": "route",
         "outbound": "Direct"
-      },
-            {
-        "rule_set": [
-          "geosite-youtube"
-        ],
-        "action": "route",
-        "outbound": "📹 YouTube"
       },
       {
         "domain_keyword": [
@@ -620,7 +593,7 @@
       "type": "mixed",
       "tag": "mixed-in",
       "listen": "127.0.0.1",
-      "listen_port": 7890,
+      "listen_port": 4000,
       "udp_timeout": "5m"
     },
     {
@@ -628,7 +601,7 @@
       "tag": "tun-in",
       "interface_name": "SakuraiTunnel",
       "address": [
-        "172.19.0.1/30"
+        "172.18.0.1/30"
       ],
       "auto_route": true,
       "strict_route": true,
@@ -640,7 +613,7 @@
         "http_proxy": {
           "enabled": true,
           "server": "127.0.0.1",
-          "server_port": 7890
+          "server_port": 4000
         }
       }
     }
@@ -999,8 +972,8 @@
   ],
   "experimental": {
     "clash_api": {
-      "external_controller": "0.0.0.0:9095",
-      "external_ui": "操作界面"
+      "external_controller": "127.0.0.1:9090",
+      "external_ui": "ui"
     }
   }
 }

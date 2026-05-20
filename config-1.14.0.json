@@ -33,7 +33,7 @@
         "server": "cloudflare-dns.com",
         "server_port": 443,
         "domain_resolver": "DNS-RESOLVER",
-        "detour": "🌏️主代理"
+        "detour": "🌏️Main Proxy"
       },
       {
         "type": "https",
@@ -51,22 +51,6 @@
       },
       {
         "type": "https",
-        "tag": "DNS-YOUTUBE",
-        "server": "cloudflare-dns.com",
-        "server_port": 443,
-        "domain_resolver": "DNS-RESOLVER",
-        "detour": "📹 YouTube"
-      },
-      {
-        "type": "https",
-        "tag": "DNS-GOOGLEFCM",
-        "server": "cloudflare-dns.com",
-        "server_port": 443,
-        "domain_resolver": "DNS-RESOLVER",
-        "detour": "☁️GoogleFCM"
-      },
-      {
-        "type": "https",
         "tag": "DNS-GOOGLE",
         "server": "cloudflare-dns.com",
         "server_port": 443,
@@ -76,11 +60,20 @@
     ],
     "rules": [
       {
-        "domain_suffix": [
+        "domain": [
           "ntp.aliyun.com",
+          "zashboard.sakuraikaede.com",
+          "yacd.sakuraikaede.com",
+          "clash.sakuraikaede.com",
+          "violet.sakuraikaede.com"
+        ],
+        "action": "route",
+        "server": "DNS-DIRECT"
+      },
+      {
+        "domain_suffix": [
           "jsdmirror.cn",
           "jsdmirror.com",
-          "fastly.jsdelivr.net",
           "cloudstudio.club",
           "test-fast.windhub.cc",
           "api.42w.shop"
@@ -89,7 +82,7 @@
         "server": "DNS-DIRECT"
       },
       {
-        "domain_keyword": [
+        "domain_suffix": [
           "msftconnecttest.com",
           "msftncsi.com"
         ],
@@ -97,22 +90,12 @@
         "server": "DNS-PROXY"
       },
       {
-        "rule_set": "geosite-youtube",
-        "server": "DNS-YOUTUBE"
-      },
-      {
-        "domain_keyword": [
-          "googleapis"
+        "domain_suffix": [
+          "googleapis.com",
+          "googleapis.cn"
         ],
         "action": "route",
         "server": "DNS-GOOGLE"
-      },
-      {
-        "rule_set": [
-          "GoogleFCM-Site"
-        ],
-        "action": "route",
-        "server": "DNS-GOOGLEFCM"
       },
       {
         "query_type": [
@@ -133,10 +116,10 @@
     },
     "rule_set": [
       {
-        "tag": "Apple-Site",
+        "tag": "AI-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Apple/Apple-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/AI/AI-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -145,10 +128,10 @@
         "update_interval": "1d"
       },
       {
-        "tag": "Apple-IP",
+        "tag": "Apple-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Apple/Apple-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Apple/Apple-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -160,7 +143,7 @@
         "tag": "Bahamut-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Bahamut/Bahamut-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Bahamut/Bahamut-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -172,19 +155,7 @@
         "tag": "Bilibili-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Bilibili/Bilibili-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Bilibili-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Bilibili/Bilibili-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Bilibili/Bilibili-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -196,7 +167,7 @@
         "tag": "China-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/China/China-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/China/China-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -208,7 +179,7 @@
         "tag": "China-IP",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/China/China-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/China/China-IP-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -220,19 +191,7 @@
         "tag": "Discord-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Discord/Discord-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "GFWList-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/GFWList/GFWList-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Discord/Discord-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -244,43 +203,7 @@
         "tag": "Google-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Google/Google-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Google-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Google/Google-IP-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "GoogleFCM-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/GoogleFCM/GoogleFCM-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Local-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Local/Local-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Google/Google-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -292,7 +215,7 @@
         "tag": "Microsoft-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Microsoft/Microsoft-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Microsoft/Microsoft-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -301,94 +224,10 @@
         "update_interval": "1d"
       },
       {
-        "tag": "Netflix-Site",
+        "tag": "Pixiv-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Netflix/Netflix-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Netflix-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Netflix/Netflix-IP-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "OpenAI-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/OpenAI/OpenAI-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "OpenAI-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/OpenAI/OpenAI-IP-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Speedtest-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Speedtest/Speedtest-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Spotify-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Spotify/Spotify-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Spotify-IP",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Spotify/Spotify-IP-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "Steam-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Steam/Steam-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Pixiv/Pixiv-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -400,7 +239,7 @@
         "tag": "Telegram-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Telegram/Telegram-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Telegram/Telegram-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -412,31 +251,7 @@
         "tag": "Telegram-IP",
         "type": "remote",
         "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/Telegram/Telegram-IP-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "TikTok-Site",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/HosheaPDNX/rule-set/refs/heads/stable/sing-box/TikTok/TikTok-Site-V3.srs",
-        "http_client": {
-          "engine": "go",
-          "version": 2,
-          "detour": "Direct"
-        },
-        "update_interval": "1d"
-      },
-      {
-        "tag": "geosite-youtube",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://dkproxy.linzefeng.top/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/sing/geo/geosite/youtube.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Telegram/Telegram-IP-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -446,6 +261,43 @@
       }
     ],
     "rules": [
+      {
+        "ip_is_private": true,
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "network": [
+              "udp"
+            ]
+          },
+          {
+            "port": [
+              443
+            ]
+          }
+        ],
+        "action": "reject",
+        "method": "default",
+        "no_drop": false
+      },
+      {
+        "port": [
+          25,
+          587,
+          465,
+          143,
+          993,
+          110,
+          995
+        ],
+        "action": "route",
+        "outbound": "Direct"
+      },
       {
         "inbound": [
           "dns-in"
@@ -478,66 +330,47 @@
         "action": "hijack-dns"
       },
       {
-        "ip_is_private": true,
+        "domain": [
+          "zashboard.sakuraikaede.com",
+          "yacd.sakuraikaede.com",
+          "clash.sakuraikaede.com",
+          "ntp.aliyun.com",
+          "violet.sakuraikaede.com"
+        ],
         "action": "route",
         "outbound": "Direct"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "network": [
-              "udp"
-            ]
-          },
-          {
-            "port": [
-              443
-            ]
-          }
-        ],
-        "action": "reject",
-        "method": "default",
-        "no_drop": false
-      },
-      {
-        "domain": [
-          "ntp.aliyun.com",
+        "domain_suffix": [
+          "cloudstudio.club",
           "test-fast.windhub.cc",
           "api.42w.shop"
         ],
         "action": "route",
         "outbound": "Direct"
       },
-       {
+      {
         "domain_suffix": [
-          "cloudstudio.club"
-        ],
-        "action": "route",
-        "outbound": "Direct"
-      },
-      {
-        "rule_set": [
-          "geosite-youtube"
-        ],
-        "action": "route",
-        "outbound": "📹 YouTube"
-      },
-      {
-        "domain_keyword": [
           "msftconnecttest.com",
           "msftncsi.com"
         ],
         "action": "route",
-        "outbound": "🌏️主代理"
+        "outbound": "🌏️Main Proxy"
       },
       {
-        "domain_keyword": [
-          "googleapis"
+        "domain_suffix": [
+          "googleapis.com",
+          "googleapis.cn"
         ],
         "action": "route",
         "outbound": "🔍Google"
+      },
+      {
+        "rule_set": [
+          "AI-Site"
+        ],
+        "action": "route",
+        "outbound": "🤖AI"
       },
       {
         "rule_set": [
@@ -562,45 +395,10 @@
       },
       {
         "rule_set": [
-          "GoogleFCM-Site"
+          "Pixiv-Site"
         ],
         "action": "route",
-        "outbound": "☁️GoogleFCM"
-      },
-      {
-        "rule_set": [
-          "Netflix-Site"
-        ],
-        "action": "route",
-        "outbound": "📽️Netflix"
-      },
-      {
-        "rule_set": [
-          "OpenAI-Site"
-        ],
-        "action": "route",
-        "outbound": "🤖OpenAI"
-      },
-      {
-        "rule_set": [
-          "Speedtest-Site"
-        ],
-        "action": "route",
-        "outbound": "⏱️Speedtest"
-      },
-      {
-        "rule_set": [
-          "Spotify-Site"
-        ],
-        "action": "route",
-        "outbound": "🎵Spotify"
-      },
-      {
-        "rule_set": [
-          "Steam-Site"
-        ],
-        "action": "route",
-        "outbound": "🎮Steam"
+        "outbound": "🎨Pixiv"
       },
       {
         "rule_set": [
@@ -608,13 +406,6 @@
         ],
         "action": "route",
         "outbound": "✈️Telegram"
-      },
-      {
-        "rule_set": [
-          "TikTok-Site"
-        ],
-        "action": "route",
-        "outbound": "🎶TikTok"
       },
       {
         "rule_set": [
@@ -639,52 +430,10 @@
       },
       {
         "rule_set": [
-          "GFWList-Site"
-        ],
-        "action": "route",
-        "outbound": "🧱黑名单网站"
-      },
-      {
-        "rule_set": [
           "China-Site"
         ],
         "action": "route",
-        "outbound": "🇨🇳中国大陆网站"
-      },
-      {
-        "rule_set": [
-          "Local-IP"
-        ],
-        "action": "route",
-        "outbound": "Direct"
-      },
-      {
-        "rule_set": [
-          "Bilibili-IP"
-        ],
-        "action": "route",
-        "outbound": "📺Bilibili"
-      },
-      {
-        "rule_set": [
-          "Netflix-IP"
-        ],
-        "action": "route",
-        "outbound": "📽️Netflix"
-      },
-      {
-        "rule_set": [
-          "OpenAI-IP"
-        ],
-        "action": "route",
-        "outbound": "🤖OpenAI"
-      },
-      {
-        "rule_set": [
-          "Spotify-IP"
-        ],
-        "action": "route",
-        "outbound": "🎵Spotify"
+        "outbound": "🇨🇳China Services"
       },
       {
         "rule_set": [
@@ -694,27 +443,13 @@
       },
       {
         "rule_set": [
-          "Apple-IP"
-        ],
-        "action": "route",
-        "outbound": "🍎Apple"
-      },
-      {
-        "rule_set": [
-          "Google-IP"
-        ],
-        "action": "route",
-        "outbound": "🔍Google"
-      },
-      {
-        "rule_set": [
           "China-IP"
         ],
         "action": "route",
-        "outbound": "🇨🇳中国大陆网站"
+        "outbound": "🇨🇳China Services"
       }
     ],
-    "final": "🌏️主代理",
+    "final": "🌏️Main Proxy",
     "auto_detect_interface": true
   },
   "inbounds": [
@@ -736,7 +471,7 @@
       "tag": "tun-in",
       "interface_name": "SakuraiTunnel",
       "address": [
-        "172.19.0.1/30"
+        "172.18.0.1/30"
       ],
       "auto_route": true,
       "strict_route": true,
@@ -756,9 +491,9 @@
   "outbounds": [
     {
       "type": "selector",
-      "tag": "🌏️主代理",
+      "tag": "🌏️Main Proxy",
       "outbounds": [
-        "♾️自动选择",
+        "♾️Auto Select",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
@@ -766,26 +501,9 @@
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
         "🇺🇲 美国节点",
-        "🐸入口节点",
         "Direct"
       ],
-      "default": "🏠 家宽节点"
-    },
-    {
-      "tag": "📹 YouTube",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🏠 家宽节点"
+      "default": "♾️Auto Select"
     },
     {
       "tag": "🐸入口节点",
@@ -836,116 +554,107 @@
       "outbounds": []
     },
     {
-      "tag": "🇨🇳中国大陆网站",
+      "tag": "🇨🇳China Services",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "Direct",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
       "default": "Direct"
-    },
-    {
-      "tag": "🧱黑名单网站",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
-    },
-    {
-      "tag": "🔍Google",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
     },
     {
       "tag": "🍎Apple",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
+    },
+    {
+      "tag": "🔍Google",
+      "type": "selector",
+      "outbounds": [
+        "🌏️Main Proxy",
+        "🏠 家宽节点",
+        "🇯🇵 日本节点",
+        "🇭🇰 香港节点",
+        "🇸🇬 新加坡节点",
+        "🇹🇼 台湾节点",
+        "🇰🇷 韩国节点",
+        "🇺🇲 美国节点"
+      ],
+      "default": "🌏️Main Proxy"
     },
     {
       "tag": "💻Microsoft",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
+    },
+    {
+      "tag": "🤖AI",
+      "type": "selector",
+      "outbounds": [
+        "🌏️Main Proxy",
+        "🏠 家宽节点",
+        "🇯🇵 日本节点",
+        "🇭🇰 香港节点",
+        "🇸🇬 新加坡节点",
+        "🇹🇼 台湾节点",
+        "🇰🇷 韩国节点",
+        "🇺🇲 美国节点"
+      ],
+      "default": "🌏️Main Proxy"
     },
     {
       "tag": "🌸Bahamut",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
     },
     {
       "tag": "📺Bilibili",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "Direct",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
       "default": "Direct"
     },
@@ -953,162 +662,67 @@
       "tag": "🎙️Discord",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
     },
     {
-      "tag": "☁️GoogleFCM",
+      "tag": "🎨Pixiv",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
-    },
-    {
-      "tag": "📽️Netflix",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
-    },
-    {
-      "tag": "🤖OpenAI",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🏠 家宽节点"
-    },
-    {
-      "tag": "⏱️Speedtest",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
-    },
-    {
-      "tag": "🎵Spotify",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
-    },
-    {
-      "tag": "🎮Steam",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
     },
     {
       "tag": "✈️Telegram",
       "type": "selector",
       "outbounds": [
-        "🌏️主代理",
+        "🌏️Main Proxy",
         "🏠 家宽节点",
         "🇯🇵 日本节点",
         "🇭🇰 香港节点",
         "🇸🇬 新加坡节点",
         "🇹🇼 台湾节点",
         "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
+        "🇺🇲 美国节点"
       ],
-      "default": "🌏️主代理"
+      "default": "🌏️Main Proxy"
     },
     {
-      "tag": "🎶TikTok",
-      "type": "selector",
-      "outbounds": [
-        "🌏️主代理",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点",
-        "🐸入口节点"
-      ],
-      "default": "🏠 家宽节点"
-    },
-    {
-      "tag": "♾️自动选择",
+      "tag": "♾️Auto Select",
       "type": "urltest",
-      "outbounds": [],
+      "outbounds": [
+        "🌏️Main Proxy",
+        "🏠 家宽节点",
+        "🇯🇵 日本节点",
+        "🇭🇰 香港节点",
+        "🇸🇬 新加坡节点",
+        "🇹🇼 台湾节点",
+        "🇰🇷 韩国节点",
+        "🇺🇲 美国节点"
+      ],
       "url": "https://cp.cloudflare.com"
-    },
-    {
-      "type": "direct",
-      "tag": "Direct",
-      "domain_resolver": "DNS-DIRECT"
     }
   ],
   "experimental": {
     "clash_api": {
-      "external_controller": "0.0.0.0:9095",
-      "external_ui": "操作界面"
+      "external_controller": "127.0.0.1:9090",
+      "external_ui": "ui"
     }
   }
 }

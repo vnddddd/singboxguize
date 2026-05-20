@@ -709,6 +709,11 @@
       "outbounds": [
       ],
       "url": "https://cp.cloudflare.com"
+    },
+    {
+      "type": "direct",
+      "tag": "Direct",
+      "domain_resolver": "DNS-DIRECT"
     }
   ],
   "experimental": {

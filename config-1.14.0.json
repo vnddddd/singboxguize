@@ -76,7 +76,9 @@
           "jsdmirror.com",
           "cloudstudio.club",
           "test-fast.windhub.cc",
-          "api.42w.shop"
+          "api.42w.shop",
+          "dashscope.aliyuncs.com",
+          "api.astrdark.cyou"
         ],
         "action": "route",
         "server": "DNS-DIRECT"
@@ -344,7 +346,9 @@
         "domain_suffix": [
           "cloudstudio.club",
           "test-fast.windhub.cc",
-          "api.42w.shop"
+          "api.42w.shop",
+          "dashscope.aliyuncs.com",
+          "api.astrdark.cyou"
         ],
         "action": "route",
         "outbound": "Direct"

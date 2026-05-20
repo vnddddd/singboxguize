@@ -707,14 +707,6 @@
       "tag": "♾️Auto Select",
       "type": "urltest",
       "outbounds": [
-        "🌏️Main Proxy",
-        "🏠 家宽节点",
-        "🇯🇵 日本节点",
-        "🇭🇰 香港节点",
-        "🇸🇬 新加坡节点",
-        "🇹🇼 台湾节点",
-        "🇰🇷 韩国节点",
-        "🇺🇲 美国节点"
       ],
       "url": "https://cp.cloudflare.com"
     }

@@ -75,6 +75,7 @@
           "jsdmirror.cn",
           "jsdmirror.com",
           "cloudstudio.club",
+          "cloudstudio.net",
           "test-fast.windhub.cc",
           "api.42w.shop",
           "dashscope.aliyuncs.com",
@@ -345,6 +346,7 @@
       {
         "domain_suffix": [
           "cloudstudio.club",
+          "cloudstudio.net",
           "test-fast.windhub.cc",
           "api.42w.shop",
           "dashscope.aliyuncs.com",

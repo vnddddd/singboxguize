@@ -86,6 +86,21 @@
       },
       {
         "domain_suffix": [
+          "lan",
+          "local"
+        ],
+        "action": "route",
+        "server": "DNS-DIRECT"
+      },
+      {
+        "domain": [
+          "localhost.ptlogin2.qq.com"
+        ],
+        "action": "route",
+        "server": "DNS-DIRECT"
+      },
+      {
+        "domain_suffix": [
           "msftconnecttest.com",
           "msftncsi.com"
         ],
@@ -93,9 +108,16 @@
         "server": "DNS-PROXY"
       },
       {
-        "domain_suffix": [
-          "googleapis.com",
-          "googleapis.cn"
+        "domain": [
+          "alt1-mtalk.google.com",
+          "alt2-mtalk.google.com",
+          "alt3-mtalk.google.com",
+          "alt4-mtalk.google.com",
+          "alt5-mtalk.google.com",
+          "alt6-mtalk.google.com",
+          "alt7-mtalk.google.com",
+          "alt8-mtalk.google.com",
+          "mtalk.google.com"
         ],
         "action": "route",
         "server": "DNS-GOOGLE"
@@ -265,6 +287,25 @@
     ],
     "rules": [
       {
+        "inbound": [
+          "dns-in"
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "inbound": [
+          "dns-in"
+        ],
+        "action": "route",
+        "override_address": "8.8.8.8",
+        "override_port": 53,
+        "outbound": "Direct"
+      },
+      {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
         "ip_is_private": true,
         "action": "route",
         "outbound": "Direct"
@@ -303,25 +344,6 @@
       },
       {
         "inbound": [
-          "dns-in"
-        ],
-        "action": "hijack-dns"
-      },
-      {
-        "inbound": [
-          "dns-in"
-        ],
-        "action": "route",
-        "override_address": "8.8.8.8",
-        "override_port": 53,
-        "outbound": "Direct"
-      },
-      {
-        "port": 53,
-        "action": "hijack-dns"
-      },
-      {
-        "inbound": [
           "mixed-in",
           "tun-in"
         ],
@@ -334,10 +356,10 @@
       },
       {
         "domain": [
+          "ntp.aliyun.com",
           "zashboard.sakuraikaede.com",
           "yacd.sakuraikaede.com",
           "clash.sakuraikaede.com",
-          "ntp.aliyun.com",
           "violet.sakuraikaede.com"
         ],
         "action": "route",
@@ -357,11 +379,41 @@
       },
       {
         "domain_suffix": [
+          "lan",
+          "local"
+        ],
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
+        "domain": [
+          "localhost.ptlogin2.qq.com"
+        ],
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
+        "domain_suffix": [
           "msftconnecttest.com",
           "msftncsi.com"
         ],
         "action": "route",
         "outbound": "🌏️Main Proxy"
+      },
+      {
+        "domain": [
+          "alt1-mtalk.google.com",
+          "alt2-mtalk.google.com",
+          "alt3-mtalk.google.com",
+          "alt4-mtalk.google.com",
+          "alt5-mtalk.google.com",
+          "alt6-mtalk.google.com",
+          "alt7-mtalk.google.com",
+          "alt8-mtalk.google.com",
+          "mtalk.google.com"
+        ],
+        "action": "route",
+        "outbound": "🔍Google"
       },
       {
         "domain_suffix": [
@@ -370,6 +422,58 @@
         ],
         "action": "route",
         "outbound": "🔍Google"
+      },
+      {
+        "process_name": [
+          "xray.exe",
+          "sing-box.exe",
+          "DownloadSDKServer.exe",
+          "CrossDeviceResume.exe",
+          "CrossDeviceService.exe",
+          "PhoneExperienceHost.exe"
+        ],
+        "action": "route",
+        "outbound": "Direct"
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "process_name": [
+              "baidunetdiskhost.exe"
+            ]
+          },
+          {
+            "port": [
+              80
+            ]
+          }
+        ],
+        "invert": false,
+        "action": "reject",
+        "method": "default",
+        "no_drop": false
+      },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [
+          {
+            "process_name": [
+              "baidunetdiskhost.exe"
+            ]
+          },
+          {
+            "port_range": [
+              "1000:65535"
+            ]
+          }
+        ],
+        "invert": false,
+        "action": "reject",
+        "method": "default",
+        "no_drop": false
       },
       {
         "rule_set": [

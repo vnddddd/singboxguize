@@ -144,7 +144,7 @@
         "tag": "AI-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/AI/AI-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/AI/AI-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -156,7 +156,7 @@
         "tag": "Apple-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Apple/Apple-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Apple/Apple-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -168,7 +168,7 @@
         "tag": "Bahamut-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Bahamut/Bahamut-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Bahamut/Bahamut-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -180,7 +180,7 @@
         "tag": "Bilibili-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Bilibili/Bilibili-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Bilibili/Bilibili-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -192,7 +192,7 @@
         "tag": "China-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/China/China-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/China/China-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -204,7 +204,7 @@
         "tag": "China-IP",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/China/China-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/China/China-IP-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -216,7 +216,7 @@
         "tag": "Discord-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Discord/Discord-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Discord/Discord-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -228,7 +228,7 @@
         "tag": "Google-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Google/Google-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Google/Google-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -240,7 +240,7 @@
         "tag": "Microsoft-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Microsoft/Microsoft-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Microsoft/Microsoft-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -252,7 +252,7 @@
         "tag": "Pixiv-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Pixiv/Pixiv-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Pixiv/Pixiv-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -264,7 +264,7 @@
         "tag": "Telegram-Site",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Telegram/Telegram-Site-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Telegram/Telegram-Site-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,
@@ -276,7 +276,7 @@
         "tag": "Telegram-IP",
         "type": "remote",
         "format": "binary",
-        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.0/sing-box/Telegram/Telegram-IP-V3.srs",
+        "url": "https://cdn.jsdmirror.com/gh/HosheaPDNX/rule-set@V3.0.1/sing-box/Telegram/Telegram-IP-V3.srs",
         "http_client": {
           "engine": "go",
           "version": 2,

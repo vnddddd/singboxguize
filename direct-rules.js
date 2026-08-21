@@ -10,6 +10,8 @@ const DOMAIN_SUFFIXES = [
   "test-fast.windhub.cc",
   "api.42w.shop",
   "dashscope.aliyuncs.com",
+  "aihub.top",
+  "x666.me",
   "api.astrdark.cyou"
 ]
 

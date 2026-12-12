@@ -156,12 +156,16 @@ if (existingTradingOutbound) {
     existingTradingOutbound.default = TRADING_SELECTOR_OPTIONS[0]
   }
 } else {
-  config.outbounds.unshift({
+  const tradingOutbound = {
     tag: TRADING_OUTBOUND,
     type: "selector",
     outbounds: [...TRADING_SELECTOR_OPTIONS],
     default: TRADING_SELECTOR_OPTIONS[0]
-  })
+  }
+  // 插到 🌏️Main Proxy 之后（第二个位置），不占第一位
+  const mainProxyIdx = config.outbounds.findIndex(o => o && o.tag === "🌏️Main Proxy")
+  const insertAt = mainProxyIdx >= 0 ? mainProxyIdx + 1 : 1
+  config.outbounds.splice(insertAt, 0, tradingOutbound)
 }
 
 // ============================================================

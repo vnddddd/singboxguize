@@ -1,11 +1,9 @@
 // ============================================================
-// sing-box 交易专用规则（独立脚本）
+// sing-box 交易专用代理组（独立脚本，最小改动）
 // 作者: vnddddd
-// 用途: 为 sing-box 配置新增 🎯Trading 代理组，
-//       收纳所有交易软件 / 行情数据源的流量，
-//       默认走美国节点（晚高峰不被 QoS）。
+// 用途: 只新增一个 🎯Trading 代理组 + 对应路由规则
+//       不改动原有配置模板的任何结构（DNS / 其他 outbound 全部保持原样）
 // 幂等: 重复执行不会重复添加
-// 兼容: Sub-Store 文件编辑器 / 订阅编辑器脚本操作
 // ============================================================
 
 const config = JSON.parse($content ?? $files?.[0] ?? '{}')
@@ -16,26 +14,18 @@ if (!config || typeof config !== 'object' || Array.isArray(config)) {
 
 // ---------- 可调参数 ----------
 const TRADING_OUTBOUND = "🎯Trading"
-const TRADING_DNS_TAG = "DNS-TRADING"
 const TRADING_DEFAULT = "🇺🇲 美国节点"
 
-// 交易组可选节点（按需增删，名字必须与配置里的 outbound tag 一致）
+// 交易组可选节点（按需增删，名字必须与配置里已有的 outbound tag 一致）
 const TRADING_SELECTOR_OPTIONS = [
   "🇺🇲 美国节点",
   "🌏️Main Proxy",
-  "♾️Auto Select",
-  "🏠 家宽节点",
-  "🇯🇵 日本节点",
-  "🇭🇰 香港节点",
-  "🇸🇬 新加坡节点",
-  "🇹🇼 台湾节点",
-  "🇰🇷 韩国节点",
   "Direct"
 ]
 
 // ---------- 交易域名 ----------
 const TRADING_DOMAINS = [
-  // ATAS 订单流软件
+  // ATAS 订单流
   "atas.net",
   "help.atas.net",
   "my.atas.net",
@@ -83,7 +73,7 @@ const TRADING_DOMAINS = [
   "dtn.com",
   "iqhelp.dtn.com",
 
-  // Interactive Brokers (IBKR / TWS)
+  // Interactive Brokers
   "interactivebrokers.com",
   "interactivebrokers.co.uk",
   "interactivebrokers.hk",
@@ -128,7 +118,7 @@ const TRADING_DOMAINS = [
   "myfundedfutures.com"
 ]
 
-// ---------- IQFeed 固定 IP（DNS 解析不全，必须走 IP 规则）----------
+// ---------- IQFeed 固定 IP ----------
 const TRADING_IP_CIDR = [
   "66.112.149.138/32",
   "66.112.149.150/32",
@@ -136,14 +126,9 @@ const TRADING_IP_CIDR = [
   "66.112.149.225/32"
 ]
 
-// ---------- 初始化容器 ----------
-config.dns = config.dns || {}
-config.dns.servers = Array.isArray(config.dns.servers) ? config.dns.servers : []
-config.dns.rules = Array.isArray(config.dns.rules) ? config.dns.rules : []
-
+// ---------- 初始化 ----------
 config.route = config.route || {}
 config.route.rules = Array.isArray(config.route.rules) ? config.route.rules : []
-
 config.outbounds = Array.isArray(config.outbounds) ? config.outbounds : []
 
 function mergeUnique(arr, items) {
@@ -153,39 +138,7 @@ function mergeUnique(arr, items) {
 }
 
 // ============================================================
-// 1. 独立的 DNS 服务器（不碰现有的 DNS-DIRECT）
-// ============================================================
-const hasTradingDns = config.dns.servers.some(s => s && s.tag === TRADING_DNS_TAG)
-if (!hasTradingDns) {
-  config.dns.servers.push({
-    type: "https",
-    tag: TRADING_DNS_TAG,
-    server: "dns.alidns.com",
-    server_port: 443,
-    domain_resolver: "DNS-RESOLVER",
-    detour: "Direct"
-  })
-}
-
-// ============================================================
-// 2. 独立的 DNS 规则（单独一条，不 merge 进别人的规则）
-// ============================================================
-let tradingDnsRule = config.dns.rules.find(r =>
-  r && r.action === 'route' && r.server === TRADING_DNS_TAG
-)
-
-if (tradingDnsRule) {
-  tradingDnsRule.domain_suffix = mergeUnique(tradingDnsRule.domain_suffix, TRADING_DOMAINS)
-} else {
-  config.dns.rules.unshift({
-    domain_suffix: [...TRADING_DOMAINS],
-    action: "route",
-    server: TRADING_DNS_TAG
-  })
-}
-
-// ============================================================
-// 3. 🎯Trading 出站选择器
+// 1. 新增 🎯Trading 出站组（放在最前）
 // ============================================================
 const existingTradingOutbound = config.outbounds.find(o => o && o.tag === TRADING_OUTBOUND)
 
@@ -208,7 +161,7 @@ if (existingTradingOutbound) {
 }
 
 // ============================================================
-// 4. 路由规则：交易域名 → 🎯Trading（最高优先级）
+// 2. 路由规则：交易域名 → 🎯Trading（最高优先级）
 // ============================================================
 let tradingDomainRule = config.route.rules.find(r =>
   r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.domain_suffix)
@@ -225,7 +178,7 @@ if (tradingDomainRule) {
 }
 
 // ============================================================
-// 5. 路由规则：IQFeed 固定 IP → 🎯Trading
+// 3. 路由规则：IQFeed 固定 IP → 🎯Trading
 // ============================================================
 let tradingIpRule = config.route.rules.find(r =>
   r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.ip_cidr)

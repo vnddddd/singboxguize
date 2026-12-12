@@ -16,7 +16,25 @@
 - **system_proxy.json**  
   用于系统代理模式（如 Windows 全局代理）的配置文件，支持混合入站和动态出站节点选择。
 
+- **trading-rules.js**  
+  Sub-Store 脚本操作，为 sing-box 配置新增 `🎯Trading` 交易专用代理组。
+  收纳 ATAS / Rithmic / CQG / Tradovate / NinjaTrader / IQFeed / IBKR / TradingView
+  等交易软件与行情数据源，默认走美国节点（晚高峰不被 QoS）。
+  幂等执行，不污染已有规则。
+
 ## 配置文件详细说明
+
+### trading-rules.js
+- **用途**：Sub-Store 文件编辑器 / 订阅编辑器的「脚本操作」，给 sing-box 配置加交易组。
+- **功能**：
+  - 新增 `🎯Trading` selector 出站组（默认 `🇺🇲 美国节点`）；
+  - 新建独立 `DNS-TRADING` 服务器与 DNS 规则（76 个交易域名不走 fakeip）；
+  - 路由规则插到最前，优先级最高，不影响 China-Site 等既有规则；
+  - 含 IQFeed 固定 IP（66.112.149.138/150/202/225）；
+  - 幂等：重复执行不会重复添加。
+- **用法**：Sub-Store → 文件编辑器 → 操作 → 添加操作 → 脚本操作 → 远程链接：
+  `https://raw.githubusercontent.com/vnddddd/singboxguize/main/trading-rules.js`
+  （国内网络用镜像：`https://gh-proxy.com/` + 上面的地址）
 
 ### guize.json
 - **用途**：适用于所有客户端（除openwrt）环境的基础规则配置。

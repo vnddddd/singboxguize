@@ -1,8 +1,8 @@
 // ============================================================
-// sing-box 交易专用代理组（独立脚本，最小改动）
+// sing-box 交易专用代理组（独立脚本）
 // 作者: vnddddd
-// 用途: 只新增一个 🎯Trading 代理组 + 对应路由规则
-//       不改动原有配置模板的任何结构（DNS / 其他 outbound 全部保持原样）
+// 用途: 新增 🎯Trading 代理组 + 对应 DNS/路由规则
+//       交易流量与 DNS 查询同出口，避免 DNS 泄露
 // 幂等: 重复执行不会重复添加
 // ============================================================
 
@@ -14,11 +14,10 @@ if (!config || typeof config !== 'object' || Array.isArray(config)) {
 
 // ---------- 可调参数 ----------
 const TRADING_OUTBOUND = "🎯Trading"
-const TRADING_DEFAULT = "🇺🇲 美国节点"
+const TRADING_DNS_TAG = "DNS-TRADING"
 
 // 交易组可选节点（按需增删，名字必须与配置里已有的 outbound tag 一致）
 const TRADING_SELECTOR_OPTIONS = [
-  "🇺🇲 美国节点",
   "🌏️Main Proxy",
   "Direct"
 ]
@@ -127,8 +126,13 @@ const TRADING_IP_CIDR = [
 ]
 
 // ---------- 初始化 ----------
+config.dns = config.dns || {}
+config.dns.servers = Array.isArray(config.dns.servers) ? config.dns.servers : []
+config.dns.rules = Array.isArray(config.dns.rules) ? config.dns.rules : []
+
 config.route = config.route || {}
 config.route.rules = Array.isArray(config.route.rules) ? config.route.rules : []
+
 config.outbounds = Array.isArray(config.outbounds) ? config.outbounds : []
 
 function mergeUnique(arr, items) {
@@ -149,19 +153,55 @@ if (existingTradingOutbound) {
     existingTradingOutbound.outbounds || []
   )
   if (!existingTradingOutbound.default) {
-    existingTradingOutbound.default = TRADING_DEFAULT
+    existingTradingOutbound.default = TRADING_SELECTOR_OPTIONS[0]
   }
 } else {
   config.outbounds.unshift({
     tag: TRADING_OUTBOUND,
     type: "selector",
     outbounds: [...TRADING_SELECTOR_OPTIONS],
-    default: TRADING_DEFAULT
+    default: TRADING_SELECTOR_OPTIONS[0]
   })
 }
 
 // ============================================================
-// 2. 路由规则：交易域名 → 🎯Trading（最高优先级）
+// 2. 独立的 DNS 服务器，detour 指向 🎯Trading
+//    （与交易流量同出口，防止 DNS 泄露）
+// ============================================================
+const hasTradingDns = config.dns.servers.some(s => s && s.tag === TRADING_DNS_TAG)
+if (!hasTradingDns) {
+  config.dns.servers.push({
+    type: "https",
+    tag: TRADING_DNS_TAG,
+    server: "cloudflare-dns.com",
+    server_port: 443,
+    domain_resolver: "DNS-RESOLVER",
+    detour: TRADING_OUTBOUND
+  })
+} else {
+  const dnsServer = config.dns.servers.find(s => s && s.tag === TRADING_DNS_TAG)
+  dnsServer.detour = TRADING_OUTBOUND
+}
+
+// ============================================================
+// 3. DNS 规则：交易域名 → DNS-TRADING（最高优先级）
+// ============================================================
+let tradingDnsRule = config.dns.rules.find(r =>
+  r && r.action === 'route' && r.server === TRADING_DNS_TAG
+)
+
+if (tradingDnsRule) {
+  tradingDnsRule.domain_suffix = mergeUnique(tradingDnsRule.domain_suffix, TRADING_DOMAINS)
+} else {
+  config.dns.rules.unshift({
+    domain_suffix: [...TRADING_DOMAINS],
+    action: "route",
+    server: TRADING_DNS_TAG
+  })
+}
+
+// ============================================================
+// 4. 路由规则：交易域名 → 🎯Trading（最高优先级）
 // ============================================================
 let tradingDomainRule = config.route.rules.find(r =>
   r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.domain_suffix)
@@ -178,7 +218,7 @@ if (tradingDomainRule) {
 }
 
 // ============================================================
-// 3. 路由规则：IQFeed 固定 IP → 🎯Trading
+// 5. 路由规则：IQFeed 固定 IP → 🎯Trading
 // ============================================================
 let tradingIpRule = config.route.rules.find(r =>
   r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.ip_cidr)

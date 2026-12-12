@@ -17,6 +17,7 @@ const TRADING_OUTBOUND = "🎯Trading"
 const TRADING_DNS_TAG = "DNS-TRADING"
 
 // 交易组可选节点（按需增删，名字必须与配置里已有的 outbound tag 一致）
+// 基础选项（真实节点会在后面自动从 🌏️Main Proxy 复制过来）
 const TRADING_SELECTOR_OPTIONS = [
   "🌏️Main Proxy",
   "Direct"
@@ -166,6 +167,24 @@ if (existingTradingOutbound) {
   const mainProxyIdx = config.outbounds.findIndex(o => o && o.tag === "🌏️Main Proxy")
   const insertAt = mainProxyIdx >= 0 ? mainProxyIdx + 1 : 1
   config.outbounds.splice(insertAt, 0, tradingOutbound)
+}
+
+// ============================================================
+// 1.5 让 🎯Trading 继承 🌏️Main Proxy 的全部节点
+//     （template.js 只往已存在的组插节点，
+//       且它是按 outbound 参数里的 🕳ℹ️🎯Trading 规则插的，
+//       但我们的组是脚本新建的，需手动同步节点列表）
+// ============================================================
+const mainProxy = config.outbounds.find(o => o && o.tag === "🌏️Main Proxy")
+if (mainProxy && Array.isArray(mainProxy.outbounds)) {
+  const trading = config.outbounds.find(o => o && o.tag === TRADING_OUTBOUND)
+  if (trading) {
+    // 保留原有选项（Main Proxy / Direct），追加主代理里的真实节点
+    const extraNodes = mainProxy.outbounds.filter(t =>
+      t !== "🌏️Main Proxy" && t !== TRADING_OUTBOUND
+    )
+    trading.outbounds = mergeUnique(trading.outbounds || [], extraNodes)
+  }
 }
 
 // ============================================================

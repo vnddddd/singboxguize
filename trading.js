@@ -118,12 +118,47 @@ const TRADING_DOMAINS = [
   "myfundedfutures.com"
 ]
 
-// ---------- IQFeed 固定 IP ----------
+// ---------- 交易软件进程名（IP 直连时靠这个兜底）----------
+const TRADING_PROCESS_NAMES = [
+  // ATAS 订单流（OFT.Platform.exe 是它的主进程）
+  "OFT.Platform.exe",
+  "ATAS.exe",
+  // NinjaTrader
+  "NinjaTrader.exe",
+  "NinjaTrader.Client.exe",
+  // Tradovate
+  "Tradovate.exe",
+  // cTrader
+  "cTrader.exe",
+  // Sierra Chart
+  "SierraChart.exe",
+  // MultiCharts
+  "MultiCharts64.exe",
+  "MultiCharts.exe",
+  // Quantower
+  "Quantower.exe",
+  // Bookmap
+  "bookmap.exe",
+  // TradeStation
+  "TradeStation.exe",
+  // Thinkorswim
+  "thinkorswim.exe",
+  // IQFeed
+  "iqconnect.exe",
+  // Rithmic
+  "R | Trader.exe",
+  "R Trader Pro.exe"
+]
+
+// ---------- 交易服务器固定 IP（域名嗅探不到时的兜底）----------
 const TRADING_IP_CIDR = [
   "66.112.149.138/32",
   "66.112.149.150/32",
   "66.112.149.202/32",
-  "66.112.149.225/32"
+  "66.112.149.225/32",
+  // ATAS 数据服务器 r2.atas.net / my.atas.net
+  "65.21.32.251/32",
+  "168.119.231.223/32"
 ]
 
 // ---------- 初始化 ----------
@@ -224,45 +259,56 @@ if (tradingDnsRule) {
 }
 
 // ============================================================
-// 4. 路由规则：交易域名 → 🎯Trading（最高优先级）
+// 4. 路由规则：交易域名 / IP / 进程 → 🎯Trading
+//
+// ⚠️ 关键：必须放在 sniff 规则**之后**！
+//    sing-box 规则按顺序匹配，走 TUN 的 IP 直连流量在 sniff 之前
+//    没有 domain（sniff 之后才会被填上），所以域名规则放在前面
+//    永远匹配不到，最后掉到 final 走主代理。
 // ============================================================
-let tradingDomainRule = config.route.rules.find(r =>
-  r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.domain_suffix)
-)
+let mergedDomains = [...TRADING_DOMAINS]
+let mergedIps = [...TRADING_IP_CIDR]
+let mergedProcs = [...TRADING_PROCESS_NAMES]
 
-if (tradingDomainRule) {
-  tradingDomainRule.domain_suffix = mergeUnique(tradingDomainRule.domain_suffix, TRADING_DOMAINS)
-} else {
-  config.route.rules.unshift({
-    domain_suffix: [...TRADING_DOMAINS],
-    action: "route",
-    outbound: TRADING_OUTBOUND
-  })
+// 先摘掉旧的交易规则（可能位置不对），把内容并进新列表
+const keptRules = []
+for (const r of config.route.rules) {
+  if (
+    r && r.action === 'route' && r.outbound === TRADING_OUTBOUND &&
+    (Array.isArray(r.domain_suffix) || Array.isArray(r.ip_cidr) || Array.isArray(r.process_name))
+  ) {
+    if (Array.isArray(r.domain_suffix)) mergedDomains = mergeUnique(mergedDomains, r.domain_suffix)
+    if (Array.isArray(r.ip_cidr)) mergedIps = mergeUnique(mergedIps, r.ip_cidr)
+    if (Array.isArray(r.process_name)) mergedProcs = mergeUnique(mergedProcs, r.process_name)
+    continue
+  }
+  keptRules.push(r)
 }
 
-// ============================================================
-// 5. 路由规则：IQFeed 固定 IP → 🎯Trading
-// ============================================================
-let tradingIpRule = config.route.rules.find(r =>
-  r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.ip_cidr)
-)
+// 找 sniff 规则的位置，交易规则插到它后面
+const sniffIdx = keptRules.findIndex(r => r && r.action === 'sniff')
+const insertAt = sniffIdx >= 0 ? sniffIdx + 1 : 0
 
-if (tradingIpRule) {
-  tradingIpRule.ip_cidr = mergeUnique(tradingIpRule.ip_cidr, TRADING_IP_CIDR)
-} else {
-  const domainRuleIdx = config.route.rules.findIndex(r =>
-    r && r.action === 'route' && r.outbound === TRADING_OUTBOUND && Array.isArray(r.domain_suffix)
-  )
-  const ipRule = {
-    ip_cidr: [...TRADING_IP_CIDR],
+keptRules.splice(
+  insertAt,
+  0,
+  {
+    process_name: [...mergedProcs],
+    action: "route",
+    outbound: TRADING_OUTBOUND
+  },
+  {
+    domain_suffix: [...mergedDomains],
+    action: "route",
+    outbound: TRADING_OUTBOUND
+  },
+  {
+    ip_cidr: [...mergedIps],
     action: "route",
     outbound: TRADING_OUTBOUND
   }
-  if (domainRuleIdx >= 0) {
-    config.route.rules.splice(domainRuleIdx + 1, 0, ipRule)
-  } else {
-    config.route.rules.unshift(ipRule)
-  }
-}
+)
+
+config.route.rules = keptRules
 
 $content = JSON.stringify(config, null, 2)

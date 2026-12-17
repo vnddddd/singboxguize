@@ -141,7 +141,9 @@ const TRADING_PROCESS_NAMES = [
   // ATAS 订单流（OFT.Platform.exe 是它的主进程）
   "OFT.Platform.exe",
   "OFT.Platform.Updater.exe",
-  // Quantower
+  // Quantower（真实进程是 Starter.exe，不是 Quantower.exe）
+  "Starter.exe",
+  "Console.StarterNew.exe",
   "Quantower.exe",
   "Quantower.Updater.exe",
   "ATAS.exe",
@@ -179,6 +181,12 @@ const TRADING_IP_CIDR = [
   "66.112.149.150/32",
   "66.112.149.202/32",
   "66.112.149.225/32",
+  // Rithmic 数据节点（IP 直连，无域名）
+  "208.97.247.103/32",
+  "38.98.144.228/32",
+  "128.177.47.162/32",
+  "38.65.210.66/32",
+  "38.65.202.203/32",
   // ATAS 数据服务器 r2.atas.net / my.atas.net
   "65.21.32.251/32",
   "168.119.231.223/32"

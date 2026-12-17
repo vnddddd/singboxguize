@@ -25,10 +25,12 @@ const TRADING_SELECTOR_OPTIONS = [
 
 // ---------- 交易域名 ----------
 const TRADING_DOMAINS = [
-  // ATAS 订单流
+  // ATAS 订单流（orderflowtrading.net 是它的更新/主站域名）
   "atas.net",
   "help.atas.net",
   "my.atas.net",
+  "orderflowtrading.net",
+  "updates.orderflowtrading.net",
 
   // Rithmic 期货数据源
   "rithmic.com",
@@ -122,7 +124,9 @@ const TRADING_DOMAINS = [
 const TRADING_PROCESS_NAMES = [
   // ATAS 订单流（OFT.Platform.exe 是它的主进程）
   "OFT.Platform.exe",
+  "OFT.Platform.Updater.exe",
   "ATAS.exe",
+  "ATAS.Updater.exe",
   // NinjaTrader
   "NinjaTrader.exe",
   "NinjaTrader.Client.exe",

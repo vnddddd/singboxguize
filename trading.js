@@ -32,6 +32,22 @@ const TRADING_DOMAINS = [
   "orderflowtrading.net",
   "updates.orderflowtrading.net",
 
+  // Quantower（订单流/专业交易平台）
+  "quantower.com",
+  "www.quantower.com",
+  "api.quantower.com",
+  "updates.quantower.com",
+  "mirror1.updates.quantower.com",
+  "mirror2.updates.quantower.com",
+  "mirror3.updates.quantower.com",
+  "accounts.quantower.com",
+  "license.accounts.quantower.com",
+  "licence.accounts.quantower.com",
+  "identity.accounts.quantower.com",
+  "telemetry.accounts.quantower.com",
+  "community.quantower.com",
+  "help.quantower.com",
+
   // Rithmic 期货数据源
   "rithmic.com",
   "rithmic.net",
@@ -125,6 +141,9 @@ const TRADING_PROCESS_NAMES = [
   // ATAS 订单流（OFT.Platform.exe 是它的主进程）
   "OFT.Platform.exe",
   "OFT.Platform.Updater.exe",
+  // Quantower
+  "Quantower.exe",
+  "Quantower.Updater.exe",
   "ATAS.exe",
   "ATAS.Updater.exe",
   // NinjaTrader

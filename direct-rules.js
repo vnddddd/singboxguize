@@ -63,4 +63,29 @@ if (routeRule) {
   })
 }
 
+// 3. 进程直连规则（中国移动 GameAcc / 网络账号相关）
+const PROCESS_NAMES = [
+  "GameAcc.exe",
+  "AccHander.exe",
+  "CMCCGameAccStandardInterface.exe",
+  "NetworkDaemon.exe"
+]
+
+let processRule = config.route.rules.find(rule =>
+  rule &&
+  rule.action === 'route' &&
+  rule.outbound === 'Direct' &&
+  Array.isArray(rule.process_name)
+)
+
+if (processRule) {
+  processRule.process_name = mergeUnique(processRule.process_name, PROCESS_NAMES)
+} else {
+  config.route.rules.push({
+    process_name: [...PROCESS_NAMES],
+    action: "route",
+    outbound: "Direct"
+  })
+}
+
 $content = JSON.stringify(config, null, 2)
